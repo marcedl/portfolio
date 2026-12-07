@@ -1,8 +1,8 @@
 import { useEffect, useRef } from 'react'
+import * as d3 from 'd3'
 import { usePrefersReducedMotion } from '../hooks'
 
-// Slow-drifting network of points behind the whole page: a quiet nod to
-// supply chains and data flows. Pauses when the tab is hidden.
+// Slowly shifting contour lines, like a topographic map breathing behind the page.
 export default function AmbientField() {
   const ref = useRef(null)
   const reduced = usePrefersReducedMotion()
@@ -11,19 +11,19 @@ export default function AmbientField() {
     const canvas = ref.current
     const ctx = canvas.getContext('2d')
     const css = getComputedStyle(document.documentElement)
-    const lineColor = css.getPropertyValue('--field-line').trim() || 'rgb(15 76 129 / 0.18)'
-    const dotColors = [
-      css.getPropertyValue('--teal').trim(),
-      css.getPropertyValue('--amber').trim(),
-      css.getPropertyValue('--sage').trim(),
-    ]
+    const lineA = css.getPropertyValue('--field-line').trim()
+    const lineB = css.getPropertyValue('--field-line-2').trim() || lineA
 
+    const CELL = 18
+    const LEVELS = d3.range(-2.6, 2.7, 0.42)
     let w = 0
     let h = 0
-    let points = []
-    let raf = 0
-    let last = performance.now()
-    const LINK = 150
+    let gw = 0
+    let gh = 0
+    let values = new Float64Array(0)
+    let timer
+    const contours = d3.contours()
+    const path = d3.geoPath(null, ctx)
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2)
@@ -33,78 +33,71 @@ export default function AmbientField() {
       canvas.height = h * dpr
       canvas.style.width = `${w}px`
       canvas.style.height = `${h}px`
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-      const count = Math.round(Math.min(90, (w * h) / 16000))
-      points = Array.from({ length: count }, (_, i) => ({
-        x: Math.random() * w,
-        y: Math.random() * h,
-        vx: (Math.random() - 0.5) * 0.18,
-        vy: (Math.random() - 0.5) * 0.18,
-        r: 1.2 + Math.random() * 1.8,
-        c: dotColors[i % 7 === 0 ? 1 : i % 3 === 0 ? 2 : 0],
-      }))
+      gw = Math.ceil(w / CELL) + 2
+      gh = Math.ceil(h / CELL) + 2
+      values = new Float64Array(gw * gh)
+      contours.size([gw, gh]).thresholds(LEVELS)
+      ctx.setTransform(dpr * CELL, 0, 0, dpr * CELL, -CELL * dpr, -CELL * dpr)
     }
 
-    const draw = () => {
-      ctx.clearRect(0, 0, w, h)
-      ctx.lineWidth = 1
-      for (let i = 0; i < points.length; i++) {
-        const a = points[i]
-        for (let j = i + 1; j < points.length; j++) {
-          const b = points[j]
-          const d = Math.hypot(a.x - b.x, a.y - b.y)
-          if (d < LINK) {
-            ctx.globalAlpha = 1 - d / LINK
-            ctx.strokeStyle = lineColor
-            ctx.beginPath()
-            ctx.moveTo(a.x, a.y)
-            ctx.lineTo(b.x, b.y)
-            ctx.stroke()
-          }
+    const field = (t) => {
+      for (let j = 0; j < gh; j++) {
+        for (let i = 0; i < gw; i++) {
+          const x = i * 0.11
+          const y = j * 0.11
+          values[j * gw + i] =
+            Math.sin(x * 0.9 + t) +
+            Math.sin(y * 1.1 - t * 0.7) +
+            0.8 * Math.sin((x + y) * 0.6 + t * 0.4) +
+            0.6 * Math.sin(Math.hypot(x - gw * 0.07, y - gh * 0.05) * 0.8 - t * 0.9)
         }
       }
-      ctx.globalAlpha = 1
-      for (const p of points) {
-        ctx.fillStyle = p.c
-        ctx.globalAlpha = 0.55
-        ctx.beginPath()
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2)
-        ctx.fill()
-      }
-      ctx.globalAlpha = 1
     }
 
-    const step = (now) => {
-      const dt = Math.min(48, now - last) / 16
-      last = now
-      for (const p of points) {
-        p.x += p.vx * dt
-        p.y += p.vy * dt
-        if (p.x < -20) p.x = w + 20
-        if (p.x > w + 20) p.x = -20
-        if (p.y < -20) p.y = h + 20
-        if (p.y > h + 20) p.y = -20
+    const draw = (t) => {
+      field(t)
+      ctx.save()
+      ctx.setTransform(1, 0, 0, 1, 0, 0)
+      ctx.clearRect(0, 0, canvas.width, canvas.height)
+      ctx.restore()
+      const sets = contours(values)
+      const lw = 1 / CELL
+      sets.forEach((c, k) => {
+        ctx.beginPath()
+        path(c)
+        ctx.lineWidth = k % 4 === 0 ? lw * 1.4 : lw
+        ctx.strokeStyle = k % 4 === 0 ? lineB : lineA
+        ctx.stroke()
+      })
+    }
+
+    const start = () => {
+      timer?.stop()
+      if (reduced) {
+        draw(0)
+        return
       }
-      draw()
-      raf = requestAnimationFrame(step)
+      // ~20 fps is plenty for motion this slow.
+      timer = d3.interval((elapsed) => draw(elapsed / 9000), 50)
     }
 
     const onVisibility = () => {
-      cancelAnimationFrame(raf)
-      if (!document.hidden && !reduced) {
-        last = performance.now()
-        raf = requestAnimationFrame(step)
-      }
+      if (document.hidden) timer?.stop()
+      else start()
     }
 
     resize()
-    draw()
-    if (!reduced) raf = requestAnimationFrame(step)
-    window.addEventListener('resize', resize)
+    draw(0)
+    start()
+    const onResize = () => {
+      resize()
+      draw(0)
+    }
+    window.addEventListener('resize', onResize)
     document.addEventListener('visibilitychange', onVisibility)
     return () => {
-      cancelAnimationFrame(raf)
-      window.removeEventListener('resize', resize)
+      timer?.stop()
+      window.removeEventListener('resize', onResize)
       document.removeEventListener('visibilitychange', onVisibility)
     }
   }, [reduced])
