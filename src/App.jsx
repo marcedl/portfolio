@@ -38,7 +38,7 @@ export default function App() {
             <h2>From the lab to the model</h2>
             <p>
               A decade in brewing supply chain taught me where operations break and where data can fix them.
-              Since 2022 I lead that shift. Hover a role to read what it involved.
+              Since 2022 I lead that shift. Select a role to see what it involved.
             </p>
           </div>
           <Timeline />
@@ -48,8 +48,8 @@ export default function App() {
           <div className="section-head">
             <h2>Projects</h2>
             <p>
-              Each project links to the skills it uses. Hover a card or a node to trace the connections, or drag the
-              nodes around.
+              Each project links to the skills it uses. Point at a card or a node to trace its connections, and drag
+              the nodes to rearrange the map.
             </p>
           </div>
 
