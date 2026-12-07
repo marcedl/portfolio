@@ -1,8 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { usePrefersReducedMotion } from '../hooks'
 
-// Night sky behind the page: three depths of stars drifting slowly, a soft
-// twinkle, and a rare shooting star.
+// A sober night sky: sparse, fine white stars with a barely-there drift and twinkle.
 export default function AmbientField() {
   const ref = useRef(null)
   const reduced = usePrefersReducedMotion()
@@ -10,14 +9,10 @@ export default function AmbientField() {
   useEffect(() => {
     const canvas = ref.current
     const ctx = canvas.getContext('2d')
-    const css = getComputedStyle(document.documentElement)
-    const tints = ['#ffffff', '#ffffff', '#ffffff', css.getPropertyValue('--amber').trim(), css.getPropertyValue('--teal').trim()]
 
     let w = 0
     let h = 0
     let stars = []
-    let shooting = null
-    let nextShoot = 0
     let raf = 0
     let last = performance.now()
 
@@ -30,36 +25,27 @@ export default function AmbientField() {
       canvas.style.width = `${w}px`
       canvas.style.height = `${h}px`
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-      const count = Math.round(Math.min(320, (w * h) / 5200))
+      const count = Math.round(Math.min(140, (w * h) / 13000))
       stars = Array.from({ length: count }, () => {
         const depth = Math.random()
         return {
           x: Math.random() * w,
           y: Math.random() * h,
-          r: 0.35 + depth * depth * 1.5,
-          speed: 0.02 + depth * 0.07,
-          base: 0.25 + depth * 0.6,
+          r: 0.3 + depth * depth * 0.7,
+          speed: 0.004 + depth * 0.012,
+          base: 0.12 + depth * 0.38,
           tw: Math.random() * Math.PI * 2,
-          twSpeed: 0.0006 + Math.random() * 0.0016,
-          c: tints[Math.floor(Math.random() * tints.length)],
+          twSpeed: 0.0003 + Math.random() * 0.0006,
         }
       })
     }
 
     const drawStar = (s, t) => {
-      const a = reduced ? s.base : s.base * (0.65 + 0.35 * Math.sin(t * s.twSpeed + s.tw))
-      ctx.globalAlpha = a
-      ctx.fillStyle = s.c
+      ctx.globalAlpha = reduced ? s.base : s.base * (0.85 + 0.15 * Math.sin(t * s.twSpeed + s.tw))
+      ctx.fillStyle = '#ffffff'
       ctx.beginPath()
       ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2)
       ctx.fill()
-      if (s.r > 1.4) {
-        // A faint halo on the brightest stars.
-        ctx.globalAlpha = a * 0.18
-        ctx.beginPath()
-        ctx.arc(s.x, s.y, s.r * 3.2, 0, Math.PI * 2)
-        ctx.fill()
-      }
     }
 
     const frame = (now) => {
@@ -74,36 +60,6 @@ export default function AmbientField() {
         drawStar(s, now)
       }
 
-      if (!shooting && now > nextShoot) {
-        shooting = {
-          x: w * (0.3 + Math.random() * 0.7),
-          y: h * Math.random() * 0.4,
-          vx: -(6 + Math.random() * 3),
-          vy: 2.2 + Math.random() * 1.2,
-          life: 0,
-        }
-      }
-      if (shooting) {
-        const s = shooting
-        s.life += dt
-        s.x += s.vx * dt
-        s.y += s.vy * dt
-        const fade = Math.max(0, 1 - s.life / 55)
-        const grad = ctx.createLinearGradient(s.x, s.y, s.x - s.vx * 12, s.y - s.vy * 12)
-        grad.addColorStop(0, `rgba(255, 255, 255, ${0.8 * fade})`)
-        grad.addColorStop(1, 'rgba(255, 255, 255, 0)')
-        ctx.globalAlpha = 1
-        ctx.strokeStyle = grad
-        ctx.lineWidth = 1.4
-        ctx.beginPath()
-        ctx.moveTo(s.x, s.y)
-        ctx.lineTo(s.x - s.vx * 12, s.y - s.vy * 12)
-        ctx.stroke()
-        if (fade === 0 || s.x < -200 || s.y > h + 200) {
-          shooting = null
-          nextShoot = now + 9000 + Math.random() * 9000
-        }
-      }
       ctx.globalAlpha = 1
       raf = requestAnimationFrame(frame)
     }
@@ -127,7 +83,6 @@ export default function AmbientField() {
     }
 
     resize()
-    nextShoot = performance.now() + 4000
     if (reduced) drawStatic()
     else raf = requestAnimationFrame(frame)
     window.addEventListener('resize', onResize)
