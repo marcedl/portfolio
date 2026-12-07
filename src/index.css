@@ -966,3 +966,60 @@ body > #root > footer {
   background: #e8dcc6;
   border-top: 0;
 }
+
+/* ---------- Scroll effects ---------- */
+
+/* Colour melts from one section into the next across the top padding. */
+.section.alt {
+  background: linear-gradient(to bottom, #0d0c0b 0, #e8dcc6 clamp(80px, 9vw, 130px));
+}
+
+.section.alt + .section:not(.alt) {
+  background: linear-gradient(to bottom, #e8dcc6 0, #0d0c0b clamp(80px, 9vw, 130px));
+}
+
+.career-scrolly {
+  padding: 0;
+}
+
+.career-scrolly .career-sticky {
+  position: sticky;
+  top: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 3.5rem clamp(1.25rem, 6vw, 6rem);
+}
+
+.career-scrolly .section-head {
+  margin-bottom: 2rem;
+}
+
+.role-step {
+  margin: 0 0 0.4rem;
+  font-size: var(--step--1);
+  font-variant-numeric: tabular-nums;
+  color: var(--amber);
+  letter-spacing: 0.06em;
+}
+
+.role-bar.pending {
+  pointer-events: none;
+}
+
+.map,
+.hero-text {
+  will-change: transform;
+}
+
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-snap-type: y proximity;
+  }
+
+  .hero,
+  .section {
+    scroll-snap-align: start;
+  }
+}

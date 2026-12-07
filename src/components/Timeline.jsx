@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import * as d3 from 'd3'
 import { roles } from '../data'
 import { useSize, useInView } from '../hooks'
@@ -9,10 +9,21 @@ const LANES = [
 ]
 const NOW = 2026.95
 
-export default function Timeline() {
+// step: when the page drives the timeline by scroll, the index of the role reached so far.
+export default function Timeline({ step = null }) {
   const [sizeRef, { width }] = useSize()
   const [viewRef, inView] = useInView(0.3)
-  const [active, setActive] = useState(roles.length - 1)
+  const [picked, setPicked] = useState(roles.length - 1)
+  const scrolly = step !== null
+
+  // A new scroll step takes over from whatever was hovered.
+  useEffect(() => {
+    if (scrolly) setPicked(step)
+  }, [scrolly, step])
+
+  const active = picked
+  const setActive = setPicked
+  const shown = (i) => (scrolly ? i <= step : inView)
 
   const compact = width < 640
   const margin = { top: 28, right: 16, bottom: 34, left: compact ? 12 : 150 }
@@ -32,6 +43,8 @@ export default function Timeline() {
 
   const ops = roles.filter((r) => r.lane === 'ops').at(-1)
   const firstData = roles.find((r) => r.lane === 'data')
+  const firstDataIndex = roles.indexOf(firstData)
+  const bridgeOn = scrolly ? step >= firstDataIndex : inView
   const bridge =
     width > 0
       ? `M${x(ops.end)},${laneY('ops') + laneH / 2}
@@ -63,7 +76,7 @@ export default function Timeline() {
                 </text>
               ))}
 
-            <path className={`bridge ${inView ? 'drawn' : ''}`} d={bridge} pathLength="1" />
+            <path className={`bridge ${bridgeOn ? 'drawn' : ''}`} d={bridge} pathLength="1" />
 
             {roles.map((r, i) => {
               const x0 = x(r.start)
@@ -73,7 +86,7 @@ export default function Timeline() {
               return (
                 <g
                   key={r.title}
-                  className={`role-bar lane-${r.lane} ${selected ? 'selected' : ''}`}
+                  className={`role-bar lane-${r.lane} ${selected ? 'selected' : ''} ${shown(i) ? '' : 'pending'}`}
                   tabIndex={0}
                   role="button"
                   aria-pressed={selected}
@@ -89,9 +102,9 @@ export default function Timeline() {
                     height={laneH - 12}
                     rx={(laneH - 12) / 2}
                     style={{
-                      transform: inView ? 'scaleX(1)' : 'scaleX(0)',
+                      transform: shown(i) ? 'scaleX(1)' : 'scaleX(0)',
                       transformOrigin: `${x0}px 0`,
-                      transitionDelay: `${i * 110}ms`,
+                      transitionDelay: scrolly ? '0ms' : `${i * 110}ms`,
                     }}
                   />
                 </g>
@@ -108,6 +121,11 @@ export default function Timeline() {
       </div>
 
       <div className="role-detail" key={active} aria-live="polite">
+        {scrolly && (
+          <p className="role-step">
+            {active + 1} / {roles.length}
+          </p>
+        )}
         <p className="role-years">
           {role.start}–{role.end > 2026 ? 'present' : role.end}
         </p>

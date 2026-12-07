@@ -2,13 +2,15 @@ import { useState } from 'react'
 import NetworkMap from './components/NetworkMap'
 import Timeline from './components/Timeline'
 import ProjectGraph from './components/ProjectGraph'
-import { profile, projects, learningLog, education, languages } from './data'
+import { profile, projects, learningLog, education, languages, roles } from './data'
+import useScrollEffects from './useScrollEffects'
 
 const FILTERS = ['All', 'AI', 'Automation', 'Work']
 
 export default function App() {
   const [filter, setFilter] = useState('All')
   const [activeId, setActiveId] = useState(null)
+  const { scrolly, step, careerRef } = useScrollEffects()
   const shown = filter === 'All' ? projects : projects.filter((p) => p.kind === filter)
 
   return (
@@ -17,7 +19,7 @@ export default function App() {
         Skip to content
       </a>
 
-      <header className="hero">
+      <header className="hero" data-tone="dark">
         <div className="hero-text">
           <h1>{profile.name}</h1>
           <p className="hero-role">{profile.role}</p>
@@ -33,18 +35,27 @@ export default function App() {
       </header>
 
       <main id="main">
-        <section id="career" className="section alt">
-          <div className="section-head">
-            <h2>From the lab to the model</h2>
-            <p>
-              A decade in brewing supply chain taught me where operations break and where data can fix them.
-              Since 2022 I lead that shift. Select a role to see what it involved.
-            </p>
+        <section
+          id="career"
+          ref={careerRef}
+          data-tone="light"
+          className={`section alt ${scrolly ? 'career-scrolly' : ''}`}
+          style={scrolly ? { height: `calc(100vh + ${roles.length * 55}vh)` } : undefined}
+        >
+          <div className="career-sticky">
+            <div className="section-head">
+              <h2>From the lab to the model</h2>
+              <p>
+                A decade in brewing supply chain taught me where operations break and where data can fix them.
+                Since 2022 I lead that shift.{' '}
+                {scrolly ? 'Keep scrolling to move through each role.' : 'Select a role to see what it involved.'}
+              </p>
+            </div>
+            <Timeline step={scrolly ? step : null} />
           </div>
-          <Timeline />
         </section>
 
-        <section id="projects" className="section">
+        <section id="projects" className="section" data-tone="dark">
           <div className="section-head">
             <h2>Projects</h2>
             <p>
@@ -97,7 +108,7 @@ export default function App() {
           </div>
         </section>
 
-        <section id="learning" className="section alt">
+        <section id="learning" className="section alt" data-tone="light">
           <div className="section-head">
             <h2>Learning log</h2>
             <p>Smaller builds from courses, kept public to show the path from first scripts to AI apps.</p>
@@ -114,7 +125,7 @@ export default function App() {
           </ul>
         </section>
 
-        <section id="education" className="section edu">
+        <section id="education" className="section edu" data-tone="dark">
           <div className="section-head">
             <h2>Education &amp; certifications</h2>
           </div>
@@ -138,7 +149,7 @@ export default function App() {
         </section>
       </main>
 
-      <footer className="footer alt">
+      <footer className="footer alt" data-tone="light">
         <p>{profile.name}</p>
         <ul>
           {profile.links.map((l) => (
