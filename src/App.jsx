@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import NetworkMap from './components/NetworkMap'
 import Timeline from './components/Timeline'
+import AmbientField from './components/AmbientField'
 import ProjectGraph from './components/ProjectGraph'
 import { profile, projects, learningLog, education, languages } from './data'
 
@@ -13,6 +14,7 @@ export default function App() {
 
   return (
     <>
+      <AmbientField />
       <a className="skip" href="#main">
         Skip to content
       </a>

@@ -1,12 +1,13 @@
 :root {
-  --paper: #0c2a25;
-  --paper-2: #12362f;
-  --ink: #eef3ee;
-  --teal: #6cc2ae;
-  --sage: #3e6b60;
-  --amber: #ff6a2b;
-  --muted: #a3bab2;
-  --line: #24493f;
+  --paper: #0a1d38;
+  --paper-2: #10284b;
+  --ink: #eef3fa;
+  --teal: #3fd0c9;
+  --sage: #2f5f97;
+  --amber: #e5b53e;
+  --muted: #a9b9d0;
+  --line: #1f3c66;
+  --field-line: rgb(63 208 201 / 0.16);
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
@@ -67,7 +68,7 @@ a:hover {
 }
 
 ::selection {
-  background: var(--amber);
+  background: var(--teal);
   color: var(--paper);
 }
 
@@ -119,7 +120,7 @@ h2 {
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background: linear-gradient(90deg, var(--paper) 0%, var(--paper) 30%, rgb(12 42 37 / 0.5) 42%, transparent 52%);
+  background: linear-gradient(90deg, var(--paper) 0%, var(--paper) 30%, rgb(10 29 56 / 0.55) 42%, transparent 52%);
 }
 
 .hero-text {
@@ -201,8 +202,8 @@ h2 {
 }
 
 .m-land {
-  fill: #15403a;
-  stroke: #1d4c44;
+  fill: #13325c;
+  stroke: #1c4274;
   stroke-width: 0.6;
 }
 
@@ -225,7 +226,7 @@ h2 {
 }
 
 .m-flow.global {
-  stroke: #cfe3dc;
+  stroke: #cfe0f5;
   stroke-opacity: 0.45;
   stroke-width: 0.8;
 }
@@ -250,7 +251,7 @@ h2 {
 }
 
 .m-dot.site {
-  fill: #cfe3dc;
+  fill: #cfe0f5;
 }
 
 .m-dot.hub {
@@ -898,4 +899,20 @@ h2 {
   .replay {
     transition-property: fill, stroke-width, background-color, color !important;
   }
+}
+
+/* ---------- Ambient background ---------- */
+
+.ambient {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+body > #root > header,
+body > #root > main,
+body > #root > footer {
+  position: relative;
+  z-index: 1;
 }
