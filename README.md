@@ -1,4 +1,4 @@
-# Marcela De Leon — portfolio
+# Marcela De Leon: portfolio
 
 Personal site with career timeline, projects and learning log. Built with **React + Vite** and **D3.js**.
 
@@ -11,19 +11,20 @@ npm run dev
 
 ## Edit content
 
-All text lives in `src/data.js` (roles, projects, learning log, education). Components read from it, so you rarely need to touch the JSX.
+All text lives in `src/data.js` (profile, roles, projects, learning log, education). Components read from it, so you rarely need to touch the JSX.
 
 | File | What it does |
 |---|---|
-| `src/components/Bubbles.jsx` | Hero: D3 force simulation of bubbles clustering into career domains (reacts to the cursor) |
-| `src/components/Timeline.jsx` | Career timeline in two lanes, with role details |
+| `src/components/NetworkMap.jsx` | Hero: D3 world map that replays the career from Monterrey to a global network |
+| `src/components/Timeline.jsx` | Career timeline in two lanes; driven by scroll on larger screens, by click on phones |
 | `src/components/ProjectGraph.jsx` | Force graph linking projects and skills (hover, drag, filter) |
-| `src/index.css` | Colors, type and layout |
+| `src/useScrollEffects.js` | Scroll-driven timeline step and hero depth effect |
+| `src/index.css` | Palette (black, gold, beige), type (Bodoni Moda + Raleway) and layout |
 
-Animations respect `prefers-reduced-motion`.
+Fonts are self-hosted through `@fontsource`. Animations respect `prefers-reduced-motion`.
 
 ## Deploy on Vercel
 
-1. Push this folder to a GitHub repository.
-2. In Vercel: **Add New → Project → Import** the repository.
-3. Vercel detects Vite automatically (build: `npm run build`, output: `dist`). Click **Deploy**.
+1. In Vercel: **Add New → Project → Import** this repository.
+2. Vercel detects Vite automatically (build: `npm run build`, output: `dist`).
+3. Click **Deploy**.
