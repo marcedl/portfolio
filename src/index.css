@@ -686,9 +686,10 @@ h2 {
 }
 
 .g-node.project text {
-  font-family: var(--display);
-  font-weight: 600;
+  font-family: var(--body);
+  font-weight: 400;
   font-size: 13px;
+  letter-spacing: 0.01em;
 }
 
 .has-focus .g-node {
