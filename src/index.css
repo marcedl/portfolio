@@ -1,26 +1,26 @@
 :root {
   --paper: #1f2c43;
-  --paper-2: #26354f;
-  --ink: #f1f4f9;
-  --teal: #5cd6cc;
-  --sage: #3e5a88;
-  --amber: #e6b94f;
-  --muted: #b9c4d6;
-  --line: #34476a;
-  --field-line: rgb(255 255 255 / 0.1);
+  --paper-2: #25334d;
+  --ink: #f2f0ea;
+  --teal: #8fd6cf;
+  --sage: #3b5279;
+  --amber: #d4b06a;
+  --muted: #b6bfcd;
+  --line: rgb(212 176 106 / 0.22);
+  --field-line: rgb(255 255 255 / 0.08);
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 
-  --display: 'Archivo', system-ui, sans-serif;
-  --body: 'Archivo', system-ui, sans-serif;
+  --display: 'Cormorant Garamond', 'Times New Roman', serif;
+  --body: 'Jost', system-ui, sans-serif;
 
   --step--1: 0.875rem;
   --step-0: 1rem;
   --step-1: 1.25rem;
   --step-2: 1.6rem;
   --step-3: 2.4rem;
-  --step-4: clamp(2.8rem, 7vw, 5.6rem);
+  --step-4: clamp(3.2rem, 7.5vw, 6rem);
 
   color-scheme: dark;
 }
@@ -40,8 +40,9 @@ body {
   background: var(--paper);
   color: var(--ink);
   font-family: var(--body);
-  font-size: var(--step-0);
-  line-height: 1.6;
+  font-size: 1.0625rem;
+  font-weight: 300;
+  line-height: 1.75;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -49,7 +50,8 @@ h1,
 h2,
 h3 {
   font-family: var(--display);
-  line-height: 1.1;
+  font-weight: 400;
+  line-height: 1.08;
   margin: 0;
 }
 
@@ -131,15 +133,16 @@ h2 {
 
 .hero h1 {
   font-size: var(--step-4);
-  font-weight: 800;
-  letter-spacing: -0.035em;
-  font-stretch: 112%;
+  font-weight: 300;
+  letter-spacing: -0.01em;
   text-transform: none;
 }
 
 .hero-role {
-  font-family: var(--display);
-  font-size: var(--step-2);
+  font-family: var(--body);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  font-size: 1.25rem;
   color: var(--teal);
   line-height: 1.25;
   text-wrap: balance;
@@ -147,8 +150,9 @@ h2 {
 }
 
 .hero-intro {
-  font-size: var(--step-1);
-  line-height: 1.55;
+  font-size: 1.125rem;
+  line-height: 1.75;
+  color: var(--muted);
   max-width: 30em;
   margin: 0 0 2rem;
 }
@@ -175,7 +179,7 @@ h2 {
   left: 0;
   right: 0;
   bottom: 0.45rem;
-  height: 2px;
+  height: 1px;
   background: var(--amber);
   transform-origin: left;
   transition: transform 220ms var(--ease-out);
@@ -202,8 +206,8 @@ h2 {
 }
 
 .m-land {
-  fill: #2a3b5a;
-  stroke: #364b70;
+  fill: #263652;
+  stroke: #2f4263;
   stroke-width: 0.6;
 }
 
@@ -226,14 +230,14 @@ h2 {
 }
 
 .m-flow.global {
-  stroke: #cfe0f5;
-  stroke-opacity: 0.45;
-  stroke-width: 0.8;
+  stroke: #e9e4d8;
+  stroke-opacity: 0.22;
+  stroke-width: 0.6;
 }
 
 .m-flow.data {
   stroke: var(--amber);
-  stroke-width: 2.4;
+  stroke-width: 1.6;
 }
 
 .m-dot {
@@ -251,7 +255,8 @@ h2 {
 }
 
 .m-dot.site {
-  fill: #cfe0f5;
+  fill: #e9e4d8;
+  fill-opacity: 0.7;
 }
 
 .m-dot.hub {
@@ -316,16 +321,16 @@ h2 {
 .map-year {
   font-family: var(--display);
   font-size: clamp(2.6rem, 6vw, 4.5rem);
-  font-weight: 800;
-  font-stretch: 112%;
+  font-weight: 300;
   line-height: 1;
   color: var(--amber);
   font-variant-numeric: tabular-nums;
 }
 
 .map-role {
-  color: var(--ink);
-  font-weight: 500;
+  color: var(--muted);
+  font-weight: 400;
+  letter-spacing: 0.02em;
 }
 
 .replay {
@@ -368,19 +373,19 @@ h2 {
 /* ---------- Sections ---------- */
 
 .section {
-  padding: 5rem clamp(1.25rem, 5vw, 4.5rem);
+  padding: clamp(5rem, 10vw, 8.5rem) clamp(1.25rem, 6vw, 6rem);
   border-top: 1px solid var(--line);
 }
 
 .section-head {
   max-width: 44rem;
-  margin-bottom: 2.5rem;
+  margin-bottom: 3.5rem;
 }
 
 .section-head h2 {
-  font-size: var(--step-3);
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-size: clamp(2.4rem, 4.5vw, 3.4rem);
+  font-weight: 400;
+  letter-spacing: -0.005em;
   margin-bottom: 0.8rem;
 }
 
@@ -424,8 +429,8 @@ h2 {
 }
 
 .lane-label {
-  font-family: var(--display);
-  font-size: 14px;
+  font-family: var(--body);
+  font-size: 13px;
   font-weight: 600;
   fill: var(--ink);
 }
@@ -481,9 +486,9 @@ h2 {
 }
 
 .role-detail {
-  background: var(--paper-2);
-  border: 1.5px solid var(--amber);
-  border-radius: 10px;
+  background: rgb(37 51 77 / 0.6);
+  border: 1px solid var(--line);
+  border-radius: 2px;
   padding: 1.25rem 1.5rem;
   animation: detail-in 180ms var(--ease-out);
 }
@@ -496,8 +501,8 @@ h2 {
 }
 
 .role-detail h3 {
-  font-size: var(--step-1);
-  font-weight: 700;
+  font-size: 1.6rem;
+  font-weight: 500;
 }
 
 .role-org {
@@ -536,8 +541,8 @@ h2 {
   font-size: var(--step--1);
   min-height: 44px;
   padding: 0.4rem 1.1rem;
-  border-radius: 999px;
-  border: 1px solid var(--ink);
+  border-radius: 2px;
+  border: 1px solid var(--line);
   background: transparent;
   color: var(--ink);
   cursor: pointer;
@@ -558,7 +563,8 @@ h2 {
 }
 
 .chip.on {
-  background: var(--ink);
+  background: var(--amber);
+  border-color: var(--amber);
   color: var(--paper);
 }
 
@@ -580,13 +586,13 @@ h2 {
 .project {
   padding: 1rem 1.1rem 1.1rem;
   border: 1px solid transparent;
-  border-radius: 10px;
+  border-radius: 2px;
   transition: background-color 160ms ease, border-color 160ms ease;
 }
 
 .project.active {
-  background: var(--paper-2);
-  border-color: var(--amber);
+  background: rgb(37 51 77 / 0.6);
+  border-color: var(--line);
 }
 
 .project-top {
@@ -597,8 +603,8 @@ h2 {
 }
 
 .project h3 {
-  font-size: var(--step-1);
-  font-weight: 700;
+  font-size: 1.55rem;
+  font-weight: 500;
 }
 
 .kind {
@@ -629,8 +635,9 @@ h2 {
   position: sticky;
   top: 1rem;
   height: 560px;
-  background: var(--paper-2);
-  border-radius: 12px;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 2px;
 }
 
 .graph svg {
@@ -774,9 +781,9 @@ h2 {
 .edu-topics li {
   font-size: 13px;
   padding: 0.15rem 0.7rem;
-  border-radius: 999px;
-  background: var(--teal);
-  color: var(--paper);
+  border-radius: 2px;
+  border: 1px solid var(--line);
+  color: var(--teal);
 }
 
 .langs {
@@ -793,14 +800,15 @@ h2 {
   flex-wrap: wrap;
   gap: 1rem;
   padding: 2rem clamp(1.25rem, 5vw, 4.5rem);
-  background: var(--ink);
-  color: var(--paper);
+  border-top: 1px solid var(--line);
+  color: var(--ink);
 }
 
 .footer p {
   margin: 0;
   font-family: var(--display);
-  font-weight: 700;
+  font-size: 1.4rem;
+  font-weight: 400;
 }
 
 .footer ul {
@@ -812,7 +820,7 @@ h2 {
 }
 
 .footer a {
-  color: var(--paper);
+  color: var(--ink);
 }
 
 .footer a:hover {
