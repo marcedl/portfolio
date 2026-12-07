@@ -12,15 +12,15 @@
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 
-  --display: 'Cormorant Garamond', 'Times New Roman', serif;
-  --body: 'Jost', system-ui, sans-serif;
+  --display: 'Bodoni Moda', 'Didot', serif;
+  --body: 'Raleway', system-ui, sans-serif;
 
   --step--1: 0.875rem;
   --step-0: 1rem;
   --step-1: 1.25rem;
   --step-2: 1.6rem;
   --step-3: 2.4rem;
-  --step-4: clamp(3.2rem, 7.5vw, 6rem);
+  --step-4: clamp(3rem, 6.8vw, 5.4rem);
 
   color-scheme: dark;
 }
@@ -44,6 +44,7 @@ body {
   font-weight: 300;
   line-height: 1.75;
   -webkit-font-smoothing: antialiased;
+  font-variant-numeric: lining-nums;
 }
 
 h1,
@@ -133,8 +134,8 @@ h2 {
 
 .hero h1 {
   font-size: var(--step-4);
-  font-weight: 300;
-  letter-spacing: -0.01em;
+  font-weight: 400;
+  letter-spacing: -0.02em;
   text-transform: none;
 }
 
@@ -315,13 +316,13 @@ h2 {
   align-items: flex-end;
   text-align: right;
   gap: 0.2rem;
-  max-width: 22rem;
+  max-width: 28rem;
 }
 
 .map-year {
   font-family: var(--display);
   font-size: clamp(2.6rem, 6vw, 4.5rem);
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1;
   color: var(--amber);
   font-variant-numeric: tabular-nums;
@@ -383,7 +384,7 @@ h2 {
 }
 
 .section-head h2 {
-  font-size: clamp(2.4rem, 4.5vw, 3.4rem);
+  font-size: clamp(2.2rem, 4vw, 3.1rem);
   font-weight: 400;
   letter-spacing: -0.005em;
   margin-bottom: 0.8rem;
@@ -486,7 +487,7 @@ h2 {
 }
 
 .role-detail {
-  background: rgb(23 21 18 / 0.7);
+  background: var(--paper-2);
   border: 1px solid var(--line);
   border-radius: 2px;
   padding: 1.25rem 1.5rem;
@@ -501,7 +502,7 @@ h2 {
 }
 
 .role-detail h3 {
-  font-size: 1.6rem;
+  font-size: 1.4rem;
   font-weight: 500;
 }
 
@@ -591,7 +592,7 @@ h2 {
 }
 
 .project.active {
-  background: rgb(23 21 18 / 0.7);
+  background: var(--paper-2);
   border-color: var(--line);
 }
 
@@ -603,7 +604,7 @@ h2 {
 }
 
 .project h3 {
-  font-size: 1.55rem;
+  font-size: 1.35rem;
   font-weight: 500;
 }
 
@@ -924,4 +925,44 @@ body > #root > main,
 body > #root > footer {
   position: relative;
   z-index: 1;
+}
+
+/* ---------- Alternating beige sections ---------- */
+
+.section.alt {
+  --paper: #e8dcc6;
+  --paper-2: #f1e8d8;
+  --ink: #15130f;
+  --teal: #6e5019;
+  --sage: #c4b391;
+  --amber: #a8833c;
+  --muted: #5b5244;
+  --line: rgb(21 19 15 / 0.14);
+  background: var(--paper);
+  color: var(--ink);
+  border-top: 0;
+}
+
+.section.alt .role-bar.lane-data rect {
+  fill: #15130f;
+}
+
+.section.alt .role-bar.selected rect {
+  fill: var(--amber);
+}
+
+.section.alt .bridge {
+  stroke: var(--amber);
+}
+
+.section.alt + .section {
+  border-top: 0;
+}
+
+.footer.alt {
+  --ink: #15130f;
+  --amber: #6e5019;
+  --line: rgb(21 19 15 / 0.14);
+  background: #e8dcc6;
+  border-top: 0;
 }

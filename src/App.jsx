@@ -33,7 +33,7 @@ export default function App() {
       </header>
 
       <main id="main">
-        <section id="career" className="section">
+        <section id="career" className="section alt">
           <div className="section-head">
             <h2>From the lab to the model</h2>
             <p>
@@ -97,7 +97,7 @@ export default function App() {
           </div>
         </section>
 
-        <section id="learning" className="section">
+        <section id="learning" className="section alt">
           <div className="section-head">
             <h2>Learning log</h2>
             <p>Smaller builds from courses, kept public to show the path from first scripts to AI apps.</p>
@@ -138,7 +138,7 @@ export default function App() {
         </section>
       </main>
 
-      <footer className="footer">
+      <footer className="footer alt">
         <p>{profile.name}</p>
         <ul>
           {profile.links.map((l) => (
