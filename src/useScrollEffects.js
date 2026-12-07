@@ -5,7 +5,7 @@ import { useMediaQuery, usePrefersReducedMotion } from './hooks'
 // Drives the page by scroll: the career timeline step and the hero's depth on the way out.
 export default function useScrollEffects() {
   const reduced = usePrefersReducedMotion()
-  const roomy = useMediaQuery('(min-width: 900px) and (min-height: 760px)')
+  const roomy = useMediaQuery('(min-width: 560px) and (min-height: 600px)')
   const scrolly = roomy && !reduced
   const careerRef = useRef(null)
   const [step, setStep] = useState(0)
@@ -21,7 +21,8 @@ export default function useScrollEffects() {
         if (!el) return
         const r = el.getBoundingClientRect()
         const travel = r.height - window.innerHeight
-        const p = Math.min(1, Math.max(0, -r.top / travel))
+        // Reach the last role a little before the section ends so it can be read.
+        const p = Math.min(1, Math.max(0, -r.top / (travel * 0.9)))
         setStep(Math.min(roles.length - 1, Math.floor(p * roles.length)))
       })
     }
